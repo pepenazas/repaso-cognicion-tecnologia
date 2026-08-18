@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso interactivo v2 — Cognición y Tecnología Educativa</title>
+<style>
+:root {
+ --bg:#f4f7fb; --card:#fff; --ink:#142033; --muted:#667085; --accent:#3157d5;
+ --good:#067647; --bad:#b42318; --warn:#b54708; --line:#d8e0eb; --soft:#eef3ff;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef3ff,#f7f9fc 35%,#f7f9fc)}
+header{background:#172033;color:#fff;padding:28px 18px} .wrap,main{max-width:1080px;margin:auto}
+h1{font-size:clamp(1.7rem,3vw,2.55rem);margin:0 0 8px} h2{margin:0 0 14px} h3{margin:12px 0 8px}
+.subtitle{line-height:1.5;opacity:.92} main{padding:20px 15px 48px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;padding:10px 0;background:rgba(244,247,251,.95);backdrop-filter:blur(7px);z-index:10}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer} .nav button,.primary{background:var(--accent);color:#fff}
+.secondary{background:#e8edf6;color:var(--ink)} .danger{background:#fee4e2;color:#8a1c13}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 25px rgba(20,32,51,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{padding:15px;background:#f8fafc;border:1px solid var(--line);border-radius:13px} .big{font-size:1.75rem;font-weight:850}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:850}
+.tag{display:inline-block;background:#edf1ff;padding:5px 9px;border-radius:999px;margin:3px;font-size:.82rem}
+.small{color:var(--muted);font-size:.9rem;line-height:1.5} .hidden{display:none!important}
+.progress{height:10px;border-radius:999px;overflow:hidden;background:#e6ebf2;margin:8px 0 16px} .progress div{height:100%;background:var(--accent)}
+.qtitle{font-size:1.16rem;line-height:1.5;font-weight:800;margin:9px 0 14px}
+.option{width:100%;text-align:left;border:1px solid var(--line);background:#f9fafb;border-radius:11px;margin:7px 0;padding:12px;font-weight:600}
+.option:hover{background:#eef3ff} .option.correct{background:#e8f7ef;border-color:#84caa4} .option.wrong{background:#fdecec;border-color:#efa6a1}
+.feedback{margin-top:14px;border-radius:13px;padding:14px;border:1px solid var(--line);background:#f8fafc;line-height:1.5}
+.feedback .title{font-weight:850;font-size:1.03rem} .good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.memory{margin-top:10px;background:#fff7e8;border-left:4px solid #f2b84b;padding:10px 12px;border-radius:7px}
+.source{margin-top:8px;color:var(--muted);font-size:.82rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .timer{font-size:1.2rem;font-weight:850;font-variant-numeric:tabular-nums}
+.flash{min-height:255px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;border:2px dashed #b8c4d6;border-radius:16px;background:#fbfdff;cursor:pointer}
+.flash .term{font-size:1.6rem;font-weight:850;margin:9px 0} .flash .def{font-size:1.08rem;line-height:1.55}
+.review{border-left:5px solid #d0d5dd} .review.badReview{border-left-color:#e56b63} .review.goodReview{border-left-color:#56ad7c}
+.choice{padding:8px 10px;border-radius:8px;background:#f3f5f8;margin:5px 0} .choice.ok{background:#e8f7ef} .choice.no{background:#fdecec}
+table{width:100%;border-collapse:collapse} th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+details{margin-top:8px} summary{cursor:pointer;font-weight:750} .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#f1f4f8;font-size:.8rem}
+.notice{background:#eef6ff;border:1px solid #b7d7ff;padding:12px;border-radius:10px;line-height:1.5}
+@media(max-width:600px){.card{padding:15px} .nav{position:static}}
+
+.nameGate{position:fixed;inset:0;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
+.nameBox{width:min(520px,100%);background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);border:1px solid #d8e0eb}
+.nameBox input{width:100%;padding:13px 14px;border:1px solid #cfd8e5;border-radius:10px;font-size:1rem;margin:10px 0 14px}
+.userBadge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef3ff;color:#173a8a;font-weight:800;font-size:.9rem}
+.selfBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+</style>
+
+<script>
+(function(){
+  try{
+    var t='__compat_test__';
+    localStorage.setItem(t,'1'); localStorage.removeItem(t);
+  }catch(e){
+    window.__storageFallback=true;
+  }
+})();
+</script>
+
+</head>
+<body>
+
+<div id="nameGate" class="nameGate">
+  <div class="nameBox">
+    <div class="kicker">Antes de comenzar</div>
+    <h2 style="margin-top:6px">Escribe tu nombre</h2>
+    <p class="small">Tu nombre aparecerá en los resultados de cada actividad.</p>
+    <input id="studentNameInput" type="text" placeholder="Nombre completo" autocomplete="name">
+    <button class="primary" style="width:100%" onclick="saveStudentName()">Continuar</button>
+  </div>
+</div>
+
+<header><div class="wrap">
+<h1>Repaso interactivo — Cognición y Tecnología Educativa</h1>
+<div class="subtitle">Herramienta interactiva de preparación para el examen de Cognición y Tecnología Educativa. Incluye actividades de práctica, retroalimentación explicativa, preguntas y respuestas en orden aleatorio y un simulador de examen.</div>
+<div style="margin-top:10px"><span id="userBadge" class="userBadge"></span></div></div></header>
+<main>
+<div class="nav">
+<button onclick="show('home')">Inicio</button>
+<button onclick="startDiagnostic()">Diagnóstico</button>
+<button onclick="showFlashcards()">Fichas</button>
+<button onclick="startPractice('mc')">Opción múltiple</button>
+<button onclick="startPractice('tf')">V/F</button>
+<button onclick="startExam()">Simulador</button>
+<button onclick="show('errors');renderErrors()">Mis errores</button>
+</div>
+
+<section id="home" class="view">
+<div class="card">
+<h2>Actividades disponibles</h2>
+<div class="grid">
+<div class="stat"><div class="kicker">Diagnóstico</div>
+<div class="card" style="border-left:5px solid #3157d5">
+  <div class="kicker">Importante para iPhone y iPad</div>
+  <p class="small" style="margin-bottom:0">
+    Este repaso es una aplicación web interactiva. En iPhone/iPad funciona mejor abierto desde un
+    <b>enlace web en Safari</b>. La vista previa de un archivo HTML dentro de Archivos, WhatsApp,
+    correo u otra app puede mostrar la pantalla pero bloquear los botones.
+  </p>
+</div>
+<b>Detecta tus áreas de mejora</b><p class="small">Responde una selección aleatoria de reactivos y recibe retroalimentación inmediata.</p></div>
+<div class="stat"><div class="kicker">Fichas</div><b>Recuperación activa</b><p class="small">Intenta explicar cada concepto antes de voltear la ficha y comprueba después tu respuesta.</p></div>
+<div class="stat"><div class="kicker">Prácticas</div><b>Opción múltiple y V/F</b><p class="small">Las preguntas y sus opciones se mezclan en cada intento e incluyen explicación de la respuesta.</p></div>
+<div class="stat"><div class="kicker">Simulador</div><b>Condiciones de examen</b><p class="small">No revela la corrección durante el intento; al finalizar muestra resultado, errores y áreas a reforzar.</p></div>
+<div class="stat"><div class="kicker">Mis errores</div><b>Repaso dirigido</b><p class="small">Permite volver a trabajar los reactivos fallados con explicación y claves para recordarlos.</p></div>
+</div>
+</div>
+<div class="card">
+<h2>Ruta de preparación</h2>
+<p><span class="tag">1. Diagnóstico</span><span class="tag">2. Fichas</span><span class="tag">3. Opción múltiple</span><span class="tag">4. V/F</span><span class="tag">5. Mis errores</span><span class="tag">6. Simulador</span></p>
+<div class="notice"><b>Importante:</b> las explicaciones respetan el enfoque del material de la materia. En algunos reactivos el banco formula una afirmación más específica que el pasaje localizado en “Ideas Clave”; cuando ocurre, la retroalimentación lo indica para no mezclar la respuesta esperada del examen con afirmaciones no explícitas en el material.</div>
+</div>
+<div class="card"><h2>Progreso en este navegador</h2><div id="homeStats" class="grid"></div><br><button class="danger" onclick="resetProgress()">Borrar progreso</button></div>
+</section>
+
+<section id="quiz" class="view hidden">
+<div class="card">
+<div class="row" style="justify-content:space-between"><span class="kicker" id="modeLabel"></span><span class="timer" id="timer"></span></div>
+<div class="progress"><div id="bar" style="width:0"></div></div>
+<div id="qmeta" class="small"></div><div id="qtext" class="qtitle"></div><div id="options"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="row" style="margin-top:12px"><button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Siguiente</button><button class="secondary" onclick="show('home')">Salir</button></div>
+</div>
+</section>
+
+<section id="flashcards" class="view hidden">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2>Fichas interactivas</h2><span id="cardCount" class="small"></span></div>
+<div id="flash" class="flash" onclick="flipCard()"></div>
+<p class="small">Antes de voltear la ficha, explica el concepto en voz alta. Después compara tu explicación con la retroalimentación.</p>
+<div class="selfBtns"><button class="primary" onclick="markCard(true)">✓ Lo sabía</button><button class="danger" onclick="markCard(false)">↻ Necesito repasar</button></div><div class="row" style="margin-top:10px"><button class="secondary" onclick="prevCard()">Anterior</button><button class="secondary" onclick="shuffleCards()">Barajar</button></div>
+</div>
+</section>
+
+<section id="results" class="view hidden">
+<div class="card"><h2>Resultado y retroalimentación</h2><div id="resultSummary"></div></div>
+<div id="categoryFeedback"></div>
+<div id="examReview"></div>
+<div class="card"><div class="row"><button class="secondary" onclick="show('errors');renderErrors()">Mis errores acumulados</button><button class="secondary" onclick="show('home')">Volver al inicio</button></div></div>
+</section>
+
+<section id="errors" class="view hidden"><div class="card"><h2>Mis errores acumulados</h2><p class="small">Ordenados por frecuencia. Abre cada reactivo para estudiar su explicación.</p><div id="errorList"></div></div></section>
+</main>
+
+<script>
+const QUESTIONS=[{"id": 1, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "El principal objetivo de la neuroeducación es", "opts": ["Sustituir los métodos pedagógicos tradicionales", "Integrar disciplinas para optimizar el aprendizaje", "Garantizar el uso exclusivo de tecnología educativa", "Enfocarse únicamente en la memoria a corto plazo"], "ans": 1, "exp": "La neuroeducación se plantea como un puente interdisciplinar entre neurociencia, psicología, pedagogía, didáctica y sociología para comprender mejor cómo aprendemos y optimizar las estrategias educativas. No sustituye la pedagogía: la complementa.", "memory": "NEUROEDUCACIÓN = integrar saberes para mejorar enseñanza y aprendizaje.", "source": "Ideas Clave · Tema 1: Neurociencia, aprendizaje y cerebro"}, {"id": 2, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "La etapa donde se priorizan las conexiones neuronales entre áreas cercanas del cerebro es", "opts": ["Adolescencia", "Madurez", "0 a 3 años", "4 a 11 años"], "ans": 2, "exp": "De los 0 a los 3 años el cerebro prioriza conexiones entre neuronas cercanas, especialmente en la corteza cerebral. De los 4 a los 11 años se favorecen conexiones de media distancia y en la adolescencia cobran relevancia conexiones de mayor distancia.", "memory": "0–3 = cerca; 4–11 = media distancia; adolescencia = larga distancia.", "source": "Ideas Clave · Tema 1 · Desarrollo del cerebro"}, {"id": 3, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "La estructura cerebral clave para consolidar la memoria a largo plazo es", "opts": ["Amígdala", "Hipotálamo", "Hipocampo", "Tálamo"], "ans": 2, "exp": "El hipocampo es determinante en la consolidación del aprendizaje y en la generación de memorias de largo plazo. También compara información de la memoria de trabajo con conocimientos previos para dotarla de sentido.", "memory": "HIPO-CAMPO = 'puerta de consolidación' hacia la memoria duradera.", "source": "Ideas Clave · Tema 2 · Sistema límbico y memoria"}, {"id": 4, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "Es el neurotransmisor que está más relacionado con la motivación y la atención", "opts": ["Serotonina", "Dopamina", "Adrenalina", "Acetilcolina"], "ans": 1, "exp": "En el material, la dopamina se vincula con motivación, interés, entusiasmo y mantenimiento de la atención. Los estímulos novedosos y atractivos pueden favorecer su activación.", "memory": "Dopamina = deseo, interés y foco.", "source": "Ideas Clave · Tema 2 · Motivación y atención"}, {"id": 5, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "Un ambiente emocional positivo en el aula influye en", "opts": ["Reducir la memoria a largo plazo", "Mejorar la atención y concentración", "Aumentar los niveles de estrés para enfocar", "Inhibir el aprendizaje de nuevas habilidades"], "ans": 1, "exp": "Un clima emocional positivo reduce tensión, ansiedad y conflictos, y aumenta interés, atención y concentración. Esto favorece la retención y el recuerdo. El miedo, el estrés y la ira dificultan especialmente la atención selectiva y ejecutiva.", "memory": "Seguridad emocional → más atención → mejor aprendizaje.", "source": "Ideas Clave · Tema 2 · Emociones y aprendizaje"}, {"id": 6, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "Es el término que refiere la capacidad del cerebro para reorganizarse y formar nuevas conexiones", "opts": ["Neurogénesis", "Lateralización", "Plasticidad cerebral", "Sinaptogénesis"], "ans": 2, "exp": "La plasticidad cerebral es la capacidad del cerebro para reorganizarse. Aprender implica crear, fortalecer, estabilizar e incluso eliminar conexiones neuronales.", "memory": "Plasticidad = reorganización; neurogénesis = nuevas neuronas; sinaptogénesis = nuevas sinapsis.", "source": "Ideas Clave · Tema 1 · Aprendizaje y cerebro"}, {"id": 7, "type": "mc", "cat": "Neuroeducación y cerebro", "q": "El proceso que elimina conexiones neuronales poco utilizadas se denomina", "opts": ["Sinaptogénesis", "Poda sináptica", "Plasticidad estructural", "Reorganización cortical"], "ans": 1, "exp": "La poda sináptica elimina conexiones que no se usan o se usan con baja frecuencia, mientras refuerza aquellas utilizadas con frecuencia. Es un proceso de reorganización, no una pérdida indiscriminada.", "memory": "Poda = quitar conexiones débiles o poco usadas.", "source": "Ideas Clave · Tema 1 · Sinaptogénesis y poda sináptica"}, {"id": 8, "type": "mc", "cat": "Modelos, inclusión y tecnología", "q": "En el modelo CAIT, las actividades constructivas buscan", "opts": ["Presentar contenidos empaquetados para facilitar la memorización", "Proponer situaciones problemáticas que permitan reflexionar y debatir", "Garantizar la uniformidad en las respuestas de los estudiantes", "Sustituir la interacción grupal por el trabajo individual"], "ans": 1, "exp": "CAIT significa constructivo, autorregulado, interactivo y tecnológico. Integra estrategias como solución de problemas, proyectos, estudio de casos y método socrático, de modo que el alumno tenga un papel activo y construya significado.", "memory": "CAIT: Constructivo + Autorregulado + Interactivo + Tecnológico.", "source": "Ideas Clave · Tema 4 · Modelo CAIT"}, {"id": 9, "type": "mc", "cat": "Modelos, inclusión y tecnología", "q": "En el modelo TPACK, el conocimiento tecnológico-pedagógico (TPK) se refiere a:", "opts": ["La habilidad para seleccionar tecnologías sin vinculación con estrategias pedagógicas", "Dominar contenidos de manera independiente al uso de la tecnología", "Diseñar estrategias de aprendizaje exclusivamente presenciales", "Integrar herramientas tecnológicas para potenciar metodologías de enseñanza efectivas"], "ans": 3, "exp": "TPACK articula conocimiento del contenido (CK), pedagógico (PK) y tecnológico (TK). El TPK surge de relacionar tecnología y pedagogía: no basta conocer herramientas, hay que integrarlas de acuerdo con estrategias de enseñanza y el contexto.", "memory": "TPK = Tecnología + Pedagogía.", "source": "Ideas Clave · Tema 4 · Modelo TPACK"}, {"id": 10, "type": "mc", "cat": "Modelos, inclusión y tecnología", "q": "En la dislexia, la tecnología nos puede apoyar en el proceso educativo", "opts": ["Sustituyendo la enseñanza del docente por programas automatizados", "Limitando el uso de recursos audiovisuales para evitar distractores", "Proporcionando herramientas de apoyo como lectores de texto y software de dictado", "Evitando la personalización del aprendizaje para mantener la equidad"], "ans": 2, "exp": "Para efectos de este banco, la respuesta correcta es usar herramientas de apoyo como lectores de texto y dictado. Las Ideas Clave respaldan el principio general: las TIC deben reducir barreras, permitir distintos formatos y utilizar software que responda a dificultades de aprendizaje, incluida la dislexia. El documento no formula literalmente el ejemplo «software de dictado», pero sí sostiene la adaptación tecnológica y el uso de software de apoyo.", "memory": "Tecnología inclusiva = apoyar y adaptar, no sustituir al docente ni homogeneizar.", "source": "Ideas Clave · Tema 5 · Dificultades de aprendizaje y TIC"}, {"id": 11, "type": "mc", "cat": "Modelos, inclusión y tecnología", "q": "El principal objetivo del DUA en un entorno educativo inclusivo es", "opts": ["Diseñar currículos únicos que limiten las adaptaciones", "Implementar un modelo homogéneo para todos los estudiantes", "Crear entornos de aprendizaje que eliminen barreras y atiendan la diversidad", "Priorizar contenidos tecnológicos sobre pedagógicos"], "ans": 2, "exp": "El DUA parte de un enfoque flexible y busca responder a necesidades y capacidades individuales. Sus principios proponen múltiples formas de representación, acción y expresión, e implicación/motivación.", "memory": "DUA = diseñar desde el inicio para la diversidad y reducir barreras.", "source": "Ideas Clave · Tema 5 · Diseño Universal para el Aprendizaje"}, {"id": 12, "type": "mc", "cat": "Modelos, inclusión y tecnología", "q": "El propósito principal de utilizar herramientas tecnológicas inclusivas en el aula es", "opts": ["Estandarizar los métodos de enseñanza para todos los estudiantes", "Sustituir completamente la intervención docente en la personalización del aprendizaje", "Limitar la participación de estudiantes con necesidades educativas especiales", "Facilitar la adaptación de los recursos educativos a las necesidades individuales"], "ans": 3, "exp": "Las TIC pueden ofrecer diversidad de acceso, interacción e implicación. Su valor inclusivo está en transformar formatos, facilitar accesibilidad y ajustar los recursos a distintas necesidades, no en imponer una única forma de aprender.", "memory": "Inclusión tecnológica = múltiples accesos y formatos.", "source": "Ideas Clave · Tema 5 · TIC y accesibilidad"}, {"id": 13, "type": "mc", "cat": "Metodologías activas y neuromitos", "q": "El beneficio principal de las metodologías activas desde la perspectiva neurocientífica es", "opts": ["Favorece la memorización a corto plazo exclusivamente", "Incrementa la participación del cerebro social mediante la interacción y el aprendizaje cooperativo", "Limita la participación del hemisferio izquierdo en tareas académicas", "Desconecta el aprendizaje de las emociones para centrarse en lo cognitivo"], "ans": 1, "exp": "Las metodologías activas suelen incorporar cooperación. El material describe al cerebro como un órgano social y destaca que aprender con otros favorece interacción, motivación y construcción compartida del aprendizaje.", "memory": "Metodologías activas = alumno protagonista + interacción + cooperación.", "source": "Ideas Clave · Tema 6 · Metodologías activas y neurociencia"}, {"id": 14, "type": "mc", "cat": "Metodologías activas y neuromitos", "q": "La función cerebral que se ve especialmente activada durante las tareas cooperativas en el aula es", "opts": ["Memoria a largo plazo en la corteza cerebral", "Memoria de trabajo en el cerebro", "Sistema de recompensa en regiones anteriores del cerebro", "Procesamiento secuencial en la circunvolución fusiforme"], "ans": 2, "exp": "Los estudios citados en el material señalan que la cooperación activa el sistema de recompensa cerebral en regiones anteriores. La cooperación misma puede funcionar como recompensa, reforzando motivación y conducta prosocial.", "memory": "Cooperar → recompensa cerebral → motivación.", "source": "Ideas Clave · Tema 6 · Cooperación y sistema de recompensa"}, {"id": 15, "type": "mc", "cat": "Metodologías activas y neuromitos", "q": "La contribución de las metodologías activas al desarrollo del cerebro es que", "opts": ["Incrementan la plasticidad cerebral al integrar experiencias multisensoriales y colaborativas", "Promueven la especialización de un único hemisferio cerebral", "Inhiben las funciones emocionales para priorizar las cognitivas", "Limitan la interconexión neuronal para favorecer un aprendizaje dirigido"], "ans": 0, "exp": "El banco marca como correcta la integración de experiencias multisensoriales y colaborativas. Las Ideas Clave recomiendan metodologías activas, tareas variadas y multisensoriales, práctica significativa, interacción social y feedback. Todo ello es coherente con un cerebro plástico que cambia con la experiencia.", "memory": "Aprendizaje activo + variedad + interacción = experiencias que modifican redes de aprendizaje.", "source": "Ideas Clave · Temas 1, 2 y 6"}, {"id": 16, "type": "mc", "cat": "Metodologías activas y neuromitos", "q": "Un neuromito es", "opts": ["Una interpretación correcta de los hallazgos en neurociencia", "Un descubrimiento científico que respalda las prácticas educativas actuales", "Un enfoque que promueve la educación multisensorial", "Una idea errónea basada en suposiciones sobre el cerebro y la educación"], "ans": 3, "exp": "Los neuromitos son interpretaciones o creencias erróneas sobre el cerebro que se mantienen o trasladan indebidamente al ámbito educativo, aunque no cuenten con respaldo científico suficiente.", "memory": "Neuromito = parece neurocientífico, pero la evidencia no lo sostiene.", "source": "Ideas Clave · Tema 7 · Los neuromitos en educación"}, {"id": 17, "type": "mc", "cat": "Metodologías activas y neuromitos", "q": "Es un ejemplo de un neuromito ampliamente difundido", "opts": ["Solo usamos el 10% de nuestro cerebro", "El cerebro humano está completamente activo durante la vigilia", "Los hemisferios cerebrales trabajan de forma integrada en todas las funciones", "El aprendizaje mejora con el uso de diferentes sentidos simultáneamente"], "ans": 0, "exp": "El mito de que solo utilizamos el 10 % del cerebro carece de respaldo científico. El material subraya el funcionamiento integrado del cerebro y la participación de múltiples regiones incluso en tareas sencillas.", "memory": "10 % = MITO. El cerebro funciona mediante redes distribuidas e interconectadas.", "source": "Ideas Clave · Tema 7 · Neuromito del 10 %"}, {"id": 18, "type": "mc", "cat": "Pensamiento computacional", "q": "Selecciona la opción que mejor describe el pensamiento computacional", "opts": ["Es una habilidad exclusiva de los programadores para resolver problemas técnicos", "Es un enfoque educativo centrado únicamente en el uso de robots y programación", "Es un conjunto de habilidades que permite descomponer problemas, generalizar soluciones y crear algoritmos aplicables en diversos contextos", "Es una metodología rígida utilizada para la resolución de problemas abstractos"], "ans": 2, "exp": "El pensamiento computacional no es exclusivo de programadores. Incluye procesos como descomposición, abstracción, generalización, evaluación y pensamiento algorítmico para abordar problemas de manera estructurada.", "memory": "PC = descomponer + abstraer + generalizar + evaluar + algoritmizar.", "source": "Ideas Clave · Tema 8 · Pensamiento computacional"}, {"id": 19, "type": "mc", "cat": "Pensamiento computacional", "q": "Es la relación que tiene el pensamiento computacional con la solución creativa de problemas", "opts": ["Permite abordar problemas exclusivamente desde un enfoque tecnológico", "Fomenta el análisis estructurado y la creación de soluciones eficientes y replicables", "Limita las opciones de resolución a herramientas informáticas específicas", "No tiene una relación directa con la creatividad en el aula"], "ans": 1, "exp": "El material relaciona pensamiento computacional y pensamiento creativo con el pensamiento sistemático y la resolución de problemas. La creatividad aporta fluidez, flexibilidad, originalidad y elaboración, mientras el pensamiento computacional estructura el problema y sus soluciones.", "memory": "Computacional estructura; creativo abre alternativas. Juntos mejoran la resolución de problemas.", "source": "Ideas Clave · Tema 8 · Pensamiento computacional y creatividad"}, {"id": 20, "type": "mc", "cat": "Pensamiento computacional", "q": "Es un ejemplo de la integración del pensamiento computacional en el aula", "opts": ["Organizar actividades exclusivamente teóricas sobre algoritmos", "Reemplazar todas las materias tradicionales por cursos de programación", "Centrar el aprendizaje en la memorización de conceptos informáticos", "Implementar proyectos donde los estudiantes diseñen y programen soluciones para problemas reales utilizando herramientas digitales"], "ans": 3, "exp": "La integración educativa del pensamiento computacional busca resolver problemas significativos mediante proyectos y procesos de diseño, no reducirse a memorizar conceptos ni convertir toda enseñanza en programación.", "memory": "PC en el aula = problemas reales + diseño de soluciones + pensamiento estructurado.", "source": "Ideas Clave · Tema 8 · Aplicación educativa del pensamiento computacional"}, {"id": 21, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "La neurociencia integra disciplinas como la psicología y la sociología para estudiar el aprendizaje", "opts": ["Verdadero", "Falso"], "ans": 0, "exp": "El banco considera verdadero el enunciado. Las Ideas Clave describen la neurociencia como un campo interdisciplinar y, de forma más específica, presentan la neuroeducación como puente entre neurociencia, psicología, sociología, pedagogía y didáctica para comprender y mejorar el aprendizaje.", "memory": "Interdisciplinariedad es una idea central; en educación se concreta en la neuroeducación.", "source": "Ideas Clave · Tema 1 · Neurociencia y neuroeducación"}, {"id": 22, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "El hemisferio izquierdo del cerebro está especializado en el procesamiento holístico", "opts": ["Verdadero", "Falso"], "ans": 1, "exp": "Es falso. El material asigna preferentemente al hemisferio izquierdo un procesamiento analítico y secuencial, mientras el derecho se asocia más con un procesamiento global u holístico. Además, ambos hemisferios trabajan de forma integrada.", "memory": "Izquierdo = analítico/secuencial; derecho = global/holístico; ambos cooperan.", "source": "Ideas Clave · Temas 1 y 7 · Lateralización"}, {"id": 23, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "La plasticidad cerebral se detiene al alcanzar la adultez", "opts": ["Verdadero", "Falso"], "ans": 1, "exp": "Es falso. El material señala que el cerebro adulto sigue siendo capaz de aprender y madurar. La plasticidad no desaparece al llegar a la adultez, aunque cambien sus características y ritmos.", "memory": "Plasticidad: existe durante toda la vida.", "source": "Ideas Clave · Tema 1 · Plasticidad y aprendizaje"}, {"id": 24, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "Un ambiente rico en estímulos y emocionalmente estable favorece el aprendizaje", "opts": ["Verdadero", "Falso"], "ans": 0, "exp": "Es verdadero. Se recomienda un ambiente rico en estímulos, emocionalmente estable, ordenado y con periodos de descanso, de manera que el cerebro disponga de oportunidades para procesar e integrar la información.", "memory": "Rico en estímulos ≠ sobreestimulación. Debe haber orden, estabilidad y descanso.", "source": "Ideas Clave · Tema 1 · Estimulación y aprendizaje"}, {"id": 25, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "La sobreestimulación constante mejora significativamente la poda sináptica", "opts": ["Verdadero", "Falso"], "ans": 1, "exp": "Es falso. El material es explícito: «más» no significa «mejor». La sobreestimulación no es aconsejable; se necesita tiempo para percibir, analizar, procesar e integrar la información.", "memory": "Estimulación adecuada sí; sobreestimulación constante no.", "source": "Ideas Clave · Tema 1 · Poda sináptica y estimulación"}, {"id": 26, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "El hipocampo solo almacena información y no tiene otras funciones cognitivas", "opts": ["Verdadero", "Falso"], "ans": 1, "exp": "Es falso. El hipocampo participa en consolidación del aprendizaje, memorias de largo plazo, comparación con conocimientos previos, memoria espacial y orientación; además, el material señala su capacidad de neurogénesis.", "memory": "Hipocampo ≠ simple almacén. Consolida, relaciona, orienta y participa en neurogénesis.", "source": "Ideas Clave · Tema 2 · Hipocampo"}, {"id": 27, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "La motivación es un factor clave para activar la atención ejecutiva", "opts": ["Verdadero", "Falso"], "ans": 0, "exp": "Es verdadero. Las Ideas Clave afirman que la motivación abre las puertas a la atención ejecutiva y ayuda a mantener el foco en una tarea dirigida a metas.", "memory": "Motivación → atención ejecutiva → acción dirigida a una meta.", "source": "Ideas Clave · Tema 2 · Atención y motivación"}, {"id": 28, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "La amígdala evalúa estímulos sensoriales para determinar su relevancia emocional", "opts": ["Verdadero", "Falso"], "ans": 0, "exp": "Es verdadero. La amígdala participa en el filtrado y evaluación de estímulos y en la codificación de mensajes emocionales, asociando estímulos con emociones que pueden influir en la memoria.", "memory": "Amígdala = filtro/evaluación emocional.", "source": "Ideas Clave · Tema 2 · Sistema límbico"}, {"id": 29, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "Las emociones negativas como el miedo o el estrés no afectan la atención", "opts": ["Verdadero", "Falso"], "ans": 1, "exp": "Es falso. Un clima de miedo, estrés, ira o agresividad puede dificultar el autocontrol que requiere la atención, en especial la atención selectiva y ejecutiva.", "memory": "Estrés y miedo sí afectan la atención.", "source": "Ideas Clave · Tema 2 · Emoción y atención"}, {"id": 30, "type": "tf", "cat": "Neuroeducación y cerebro", "q": "La neurogénesis ocurre en el hipocampo incluso en el cerebro adulto", "opts": ["Verdadero", "Falso"], "ans": 0, "exp": "El banco marca verdadero. En las Ideas Clave se atribuye al hipocampo capacidad para producir nuevas neuronas, denominada neurogénesis, y también se señala que el cerebro adulto continúa aprendiendo y madurando. El material presentado no desarrolla en ese mismo pasaje el alcance temporal de la neurogénesis, por lo que aquí se conserva la respuesta indicada por el banco.", "memory": "Para este examen: hipocampo ↔ neurogénesis; cerebro adulto ↔ sigue aprendiendo.", "source": "Ideas Clave · Temas 1 y 2"}];
+let CARDS=[{"term": "Neuroeducación", "def": "Puente interdisciplinar que integra conocimientos sobre cerebro, psicología, pedagogía, didáctica y sociología para optimizar el aprendizaje.", "extra": "No sustituye la experiencia pedagógica; la complementa y aporta fundamentos.", "source": "Tema 1"}, {"term": "Desarrollo cerebral: 0–3 años", "def": "Se priorizan conexiones entre neuronas cercanas, especialmente en la corteza cerebral.", "extra": "Asocia: 0–3 = cerca; 4–11 = media distancia; adolescencia = larga distancia.", "source": "Tema 1"}, {"term": "Hipocampo", "def": "Clave para consolidar aprendizaje y memorias de largo plazo; relaciona información nueva con conocimientos previos.", "extra": "También participa en memoria espacial, orientación y, según el material, neurogénesis.", "source": "Tema 2"}, {"term": "Dopamina", "def": "Se relaciona con motivación, interés, entusiasmo y mantenimiento de la atención.", "extra": "Mnemotecnia: D de Dopamina, Deseo y Dirección de la atención.", "source": "Tema 2"}, {"term": "Plasticidad cerebral", "def": "Capacidad del cerebro para reorganizarse mediante creación, fortalecimiento, estabilización o eliminación de conexiones.", "extra": "No termina al llegar a la adultez.", "source": "Tema 1"}, {"term": "Poda sináptica", "def": "Proceso por el cual se refuerzan conexiones usadas y se eliminan conexiones poco utilizadas.", "extra": "La calidad de la estimulación importa; sobreestimular no es mejor.", "source": "Tema 1"}, {"term": "CAIT", "def": "Constructivo, Autorregulado, Interactivo y Tecnológico.", "extra": "Se vincula con problemas, proyectos, casos y método socrático: alumno activo.", "source": "Tema 4"}, {"term": "TPACK / TPK", "def": "TPACK integra contenido, pedagogía y tecnología. TPK es la relación entre conocimiento tecnológico y pedagógico.", "extra": "La tecnología debe elegirse en función de la metodología y del contexto.", "source": "Tema 4"}, {"term": "DUA", "def": "Enfoque flexible que busca eliminar barreras y atender la diversidad desde el diseño.", "extra": "Tres principios: representación; acción y expresión; implicación/motivación.", "source": "Tema 5"}, {"term": "Tecnología inclusiva", "def": "Permite diversidad de acceso, interacción, formatos e implicación para responder a distintas necesidades.", "extra": "La meta es adaptar y facilitar, no homogeneizar ni sustituir al docente.", "source": "Tema 5"}, {"term": "Metodologías activas", "def": "Sitúan al alumno como protagonista y favorecen interacción, cooperación, reflexión y resolución de problemas.", "extra": "El cerebro es social; la cooperación puede activar el sistema de recompensa.", "source": "Tema 6"}, {"term": "Neuromito", "def": "Creencia o interpretación errónea sobre el cerebro trasladada al ámbito educativo sin respaldo científico suficiente.", "extra": "Ejemplo clásico: «solo usamos el 10 % del cerebro».", "source": "Tema 7"}, {"term": "Hemisferios", "def": "Izquierdo: preferentemente analítico y secuencial. Derecho: preferentemente global u holístico.", "extra": "Importante: especialización no significa exclusividad; ambos cooperan.", "source": "Temas 1 y 7"}, {"term": "Pensamiento computacional", "def": "Procesos para abordar problemas: descomposición, abstracción, generalización, evaluación y pensamiento algorítmico.", "extra": "No es exclusivo de programadores ni depende necesariamente de robots.", "source": "Tema 8"}, {"term": "Pensamiento creativo + computacional", "def": "El creativo genera y transforma alternativas; el computacional estructura el problema y sus soluciones.", "extra": "Creatividad: fluidez, flexibilidad, originalidad y elaboración.", "source": "Tema 8"}];
+let currentSet=[],idx=0,score=0,answered=false,selectedMode='',examMode=false,examStart=null,timerInt=null,sessionAnswers=[];
+let currentOptionMap=[];let lastActivity=null;let reviewMode=false;let STUDENT_NAME='';
+let cardIdx=0,cardFlipped=false,cardResults=[];const ALL_CARDS=[...CARDS];
+
+var MEMORY_STORE={};
+function g(k,d){
+ try{
+   var raw=localStorage.getItem(k);
+   if(raw!==null){return JSON.parse(raw);}
+ }catch(e){}
+ if(Object.prototype.hasOwnProperty.call(MEMORY_STORE,k)){return MEMORY_STORE[k];}
+ return d;
+}
+function s(k,v){
+ MEMORY_STORE[k]=v;
+ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+}
+function r(k){
+ delete MEMORY_STORE[k];
+ try{localStorage.removeItem(k);}catch(e){}
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+
+function getStudentName(){return STUDENT_NAME}
+function saveStudentName(){
+ const input=document.getElementById('studentNameInput');
+ const name=(input.value||'').trim();
+ if(!name){input.focus();return}
+ STUDENT_NAME=name;
+ document.getElementById('nameGate').classList.add('hidden');
+ updateUserBadge();
+}
+function updateUserBadge(){
+ const name=getStudentName();
+ document.getElementById('userBadge').textContent=name?`Participante: ${name}`:'';
+}
+function ensureName(){
+ if(!getStudentName()){document.getElementById('nameGate').classList.remove('hidden');return false}
+ return true;
+}
+
+function esc(x){return String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='home')renderHomeStats();try{window.scrollTo(0,0)}catch(e){}}
+
+function renderHomeStats(){
+ const st=g('cte2_stats',{attempts:0,correct:0,total:0,best:0}),pct=st.total?Math.round(st.correct*100/st.total):0;
+ document.getElementById('homeStats').innerHTML=`<div class="stat"><div class="kicker">Sesiones</div><div class="big">${st.attempts}</div></div>
+ <div class="stat"><div class="kicker">Acierto global</div><div class="big">${pct}%</div></div>
+ <div class="stat"><div class="kicker">Mejor simulador</div><div class="big">${st.best||0}%</div></div>`;
+}
+function resetProgress(){if(confirm('¿Borrar progreso y errores guardados en este navegador?')){r('cte2_stats');r('cte2_errors');renderHomeStats()}}
+
+function startDiagnostic(){if(!ensureName())return;selectedMode='Diagnóstico';reviewMode=false;currentSet=shuffle(QUESTIONS).slice(0,10);lastActivity={kind:'diagnostic'};beginQuiz(false)}
+function startPractice(t){if(!ensureName())return;selectedMode=t==='mc'?'Práctica: opción múltiple':'Práctica: verdadero/falso';reviewMode=false;currentSet=shuffle(QUESTIONS.filter(q=>q.type===t));lastActivity={kind:'practice',type:t};beginQuiz(false)}
+function startExam(){if(!ensureName())return;selectedMode='Simulador de examen';reviewMode=false;currentSet=shuffle(QUESTIONS);lastActivity={kind:'exam'};beginQuiz(true)}
+function beginQuiz(exam){
+ idx=0;score=0;answered=false;examMode=exam;sessionAnswers=[];clearInterval(timerInt);examStart=null;
+ document.getElementById('modeLabel').textContent=selectedMode;document.getElementById('timer').textContent='';
+ if(exam){examStart=Date.now();timerInt=setInterval(function(){var z=Math.floor((Date.now()-examStart)/1000);var mm=Math.floor(z/60);var ss=z%60;document.getElementById('timer').textContent=(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss},1000)}
+ show('quiz');renderQuestion();
+}
+function renderQuestion(){
+ answered=false;let q=currentSet[idx];
+ document.getElementById('bar').style.width=`${idx/currentSet.length*100}%`;
+ document.getElementById('qmeta').textContent=`Reactivo ${idx+1} de ${currentSet.length} · ${q.cat} · Banco #${q.id}`;
+ document.getElementById('qtext').textContent=q.q;document.getElementById('feedback').classList.add('hidden');document.getElementById('nextBtn').classList.add('hidden');
+ let w=document.getElementById('options');w.innerHTML='';
+ currentOptionMap=shuffle(q.opts.map((_,i)=>i));
+ currentOptionMap.forEach((originalIndex)=>{let b=document.createElement('button');b.className='option';b.textContent=q.opts[originalIndex];b.dataset.originalIndex=originalIndex;b.onclick=()=>answer(originalIndex,b);w.appendChild(b)})
+}
+function feedbackHTML(q,ok){
+ return `<div class="title ${ok?'good':'bad'}">${ok?'✓ Correcto':'✗ Incorrecto'}</div>
+ <div style="margin-top:7px"><b>Respuesta esperada:</b> ${esc(q.opts[q.ans])}</div>
+ <div style="margin-top:8px">${esc(q.exp)}</div>
+ <div class="memory"><b>Clave para recordar:</b> ${esc(q.memory)}</div>
+ <div class="source">Fundamento de repaso: ${esc(q.source)}</div>`;
+}
+function answer(choice,btn){
+ if(answered)return;answered=true;let q=currentSet[idx],ok=choice===q.ans;if(ok)score++;else recordError(q.id);
+ sessionAnswers.push({id:q.id,choice:choice,correct:ok});
+ let buttons=[...document.querySelectorAll('.option')];
+ if(!examMode){buttons.forEach((b)=>{if(Number(b.dataset.originalIndex)===q.ans)b.classList.add('correct')});if(!ok)btn.classList.add('wrong');
+   let f=document.getElementById('feedback');f.innerHTML=feedbackHTML(q,ok);f.classList.remove('hidden');
+ }else{
+   btn.style.outline='2px solid #3157d5';let f=document.getElementById('feedback');f.innerHTML='<div class="title">Respuesta registrada.</div><div class="small">En modo simulador no se revela la corrección hasta el final.</div>';f.classList.remove('hidden');
+ }
+ document.getElementById('nextBtn').classList.remove('hidden');
+}
+function recordError(id){let e=g('cte2_errors',{});e[id]=(e[id]||0)+1;s('cte2_errors',e)}
+function nextQuestion(){idx++;if(idx>=currentSet.length)finishQuiz();else renderQuestion()}
+
+function finishQuiz(){
+ clearInterval(timerInt);let pct=Math.round(score*100/currentSet.length),st=g('cte2_stats',{attempts:0,correct:0,total:0,best:0});
+ st.attempts++;st.correct+=score;st.total+=currentSet.length;if(examMode)st.best=Math.max(st.best||0,pct);s('cte2_stats',st);
+ let elapsed='';if(examStart){let z=Math.floor((Date.now()-examStart)/1000);elapsed=`<p><b>Tiempo:</b> ${Math.floor(z/60)} min ${z%60} s</p>`}
+ let band=pct>=90?'Dominio muy sólido':pct>=80?'Buen dominio':pct>=70?'Conviene reforzar algunos conceptos':'Requiere otra ronda de práctica';
+ const wrongCount=sessionAnswers.filter(a=>!a.correct).length;
+ document.getElementById('resultSummary').innerHTML=`<div class="notice"><b>${esc(getStudentName())}</b>, este es tu resultado en <b>${esc(selectedMode)}</b>.</div>
+ <div class="grid" style="margin-top:12px"><div class="stat"><div class="kicker">Aciertos</div><div class="big">${score} / ${currentSet.length}</div></div>
+ <div class="stat"><div class="kicker">Porcentaje</div><div class="big">${pct}%</div></div><div class="stat"><div class="kicker">Lectura</div><b>${band}</b></div></div>${elapsed}
+ <div class="row" style="margin-top:14px"><button class="primary" onclick="repeatLastActivity()">Realizar la actividad nuevamente</button>${wrongCount?'<button class="secondary" onclick="reviewIncorrectOnly()">Repasar solo las preguntas no acertadas</button>':''}</div>`;
+ renderCategoryFeedback();renderExamReview();show('results');
+}
+function renderCategoryFeedback(){
+ let map={};currentSet.forEach(q=>{if(!map[q.cat])map[q.cat]={n:0,c:0};map[q.cat].n++});
+ sessionAnswers.forEach(a=>{let q=QUESTIONS.find(x=>x.id===a.id);if(a.correct)map[q.cat].c++});
+ let arr=Object.entries(map).map(([cat,v])=>({cat,...v,p:Math.round(v.c*100/v.n)})).sort((a,b)=>a.p-b.p);
+ let weakest=arr.filter(x=>x.p<80),strong=arr.filter(x=>x.p>=80);
+ let html='<div class="card"><h2>Retroalimentación por áreas</h2>';
+ html+='<div class="grid">'+arr.map(x=>`<div class="stat"><div class="kicker">${esc(x.cat)}</div><div class="big">${x.p}%</div><div>${x.c} de ${x.n}</div></div>`).join('')+'</div>';
+ if(weakest.length)html+=`<p><b>Prioridad de repaso:</b> ${weakest.map(x=>esc(x.cat)).join(', ')}.</p>`;
+ if(strong.length)html+=`<p><b>Áreas más sólidas en este intento:</b> ${strong.map(x=>esc(x.cat)).join(', ')}.</p>`;
+ html+='</div>';document.getElementById('categoryFeedback').innerHTML=html;
+}
+function renderExamReview(){
+ if(!examMode){document.getElementById('examReview').innerHTML='<div class="card"><p class="small">La retroalimentación específica se mostró durante cada reactivo. Consulta “Mis errores” para volver a estudiar los fallos acumulados.</p></div>';return}
+ let wrong=sessionAnswers.filter(a=>!a.correct);
+ if(!wrong.length){document.getElementById('examReview').innerHTML='<div class="card goodReview"><h2>Revisión del simulador</h2><p class="good"><b>¡30/30 o intento perfecto!</b> No hubo errores que revisar en esta simulación.</p></div>';return}
+ let html='<div class="card"><h2>Revisión detallada de errores del simulador</h2><p class="small">Aquí sí se revela la corrección, para conservar la simulación durante el intento.</p></div>';
+ wrong.forEach(a=>{let q=QUESTIONS.find(x=>x.id===a.id);html+=`<div class="card review badReview"><div class="kicker">${esc(q.cat)} · Banco #${q.id}</div><h3>${esc(q.q)}</h3>
+ <div class="choice no"><b>Tu respuesta:</b> ${esc(q.opts[a.choice])}</div><div class="choice ok"><b>Respuesta esperada:</b> ${esc(q.opts[q.ans])}</div>
+ <div class="feedback"><b>Retroalimentación:</b> ${esc(q.exp)}<div class="memory"><b>Clave:</b> ${esc(q.memory)}</div><div class="source">${esc(q.source)}</div></div></div>`});
+ document.getElementById('examReview').innerHTML=html;
+}
+
+
+function repeatLastActivity(){
+ if(!lastActivity)return;
+ if(lastActivity.kind==='diagnostic')startDiagnostic();
+ else if(lastActivity.kind==='practice')startPractice(lastActivity.type);
+ else if(lastActivity.kind==='exam')startExam();
+ else if(lastActivity.kind==='flash')showFlashcards();
+ else if(lastActivity.kind==='reviewErrors')practiceAccumulatedErrors();
+ else if(lastActivity.kind==='review'&&lastActivity.ids){selectedMode='Repaso de preguntas no acertadas';currentSet=shuffle(QUESTIONS.filter(q=>lastActivity.ids.includes(q.id)));beginQuiz(false)}
+}
+function reviewIncorrectOnly(){
+ const wrongIds=sessionAnswers.filter(a=>!a.correct).map(a=>a.id);
+ if(!wrongIds.length)return;
+ selectedMode='Repaso de preguntas no acertadas';reviewMode=true;examMode=false;
+ currentSet=shuffle(QUESTIONS.filter(q=>wrongIds.includes(q.id)));
+ lastActivity={kind:'review',ids:[...wrongIds]};
+ beginQuiz(false);
+}
+
+function showFlashcards(){if(!ensureName())return;CARDS=shuffle(ALL_CARDS);cardIdx=0;cardFlipped=false;cardResults=[];lastActivity={kind:'flash'};show('flashcards');renderCard()}
+function renderCard(){let c=CARDS[cardIdx];document.getElementById('cardCount').textContent=`Ficha ${cardIdx+1} de ${CARDS.length}`;
+ document.getElementById('flash').innerHTML=cardFlipped?`<div><div class="kicker">${esc(c.source)} · Retroalimentación</div><div class="term">${esc(c.term)}</div><div class="def">${esc(c.def)}</div><div class="memory"><b>Amplía:</b> ${esc(c.extra)}</div></div>`:`<div><div class="kicker">Recuperación activa</div><div class="term">${esc(c.term)}</div><div class="small">Explícalo con tus propias palabras y haz clic para comprobar.</div></div>`}
+function flipCard(){cardFlipped=!cardFlipped;renderCard()}
+function markCard(knewIt){cardResults.push({term:CARDS[cardIdx].term,correct:knewIt});if(cardIdx>=CARDS.length-1){finishFlashcards();return}cardIdx++;cardFlipped=false;renderCard()}
+function nextCard(){cardIdx=(cardIdx+1)%CARDS.length;cardFlipped=false;renderCard()}
+function prevCard(){cardIdx=(cardIdx-1+CARDS.length)%CARDS.length;cardFlipped=false;renderCard()} function shuffleCards(){CARDS=shuffle(CARDS);cardIdx=0;cardFlipped=false;renderCard()}
+
+
+function finishFlashcards(){
+ const total=cardResults.length,ok=cardResults.filter(x=>x.correct).length,pct=total?Math.round(ok*100/total):0;
+ const need=cardResults.filter(x=>!x.correct).map(x=>x.term);
+ document.getElementById('resultSummary').innerHTML=`<div class="notice"><b>${esc(getStudentName())}</b>, este es tu resultado en <b>Fichas interactivas</b>.</div>
+ <div class="grid" style="margin-top:12px"><div class="stat"><div class="kicker">Dominadas</div><div class="big">${ok} / ${total}</div></div><div class="stat"><div class="kicker">Porcentaje</div><div class="big">${pct}%</div></div></div>
+ <div class="row" style="margin-top:14px"><button class="primary" onclick="showFlashcards()">Realizar la actividad nuevamente</button>${need.length?'<button class="secondary" onclick="reviewWeakCards()">Repasar solo las fichas no dominadas</button>':''}</div>`;
+ document.getElementById('categoryFeedback').innerHTML='';document.getElementById('examReview').innerHTML='';show('results');
+}
+function reviewWeakCards(){
+ const weakTerms=cardResults.filter(x=>!x.correct).map(x=>x.term);
+ CARDS=shuffle(ALL_CARDS.filter(c=>weakTerms.includes(c.term)));cardIdx=0;cardFlipped=false;cardResults=[];show('flashcards');renderCard();
+}
+
+function renderErrors(){
+ let e=g('cte2_errors',{}),rows=shuffle(Object.entries(e)),el=document.getElementById('errorList');
+ if(!rows.length){el.innerHTML='<p>No hay errores registrados todavía. Realiza el diagnóstico o una práctica.</p>';return}
+ el.innerHTML='<div class="row" style="margin-bottom:12px"><button class="primary" onclick="practiceAccumulatedErrors()">Practicar mis errores en orden aleatorio</button></div>'+rows.map(([id,n])=>{let q=QUESTIONS.find(x=>x.id===Number(id));return `<div class="card review badReview">
+ <div class="row" style="justify-content:space-between"><span class="pill">Banco #${q.id}</span><span class="pill">Errores acumulados: <b>${n}</b></span></div>
+ <h3>${esc(q.q)}</h3><div class="choice ok"><b>Respuesta esperada:</b> ${esc(q.opts[q.ans])}</div>
+ <details><summary>Ver retroalimentación y clave de memoria</summary><div class="feedback">${esc(q.exp)}<div class="memory"><b>Clave:</b> ${esc(q.memory)}</div><div class="source">${esc(q.source)}</div></div></details></div>`}).join('');
+}
+function practiceAccumulatedErrors(){
+ if(!ensureName())return;
+ const e=g('cte2_errors',{}),ids=Object.keys(e).map(Number);
+ if(!ids.length)return;
+ selectedMode='Práctica: mis errores acumulados';reviewMode=true;examMode=false;
+ currentSet=shuffle(QUESTIONS.filter(q=>ids.includes(q.id)));lastActivity={kind:'reviewErrors'};beginQuiz(false);
+}
+updateUserBadge();
+document.getElementById('nameGate').classList.remove('hidden');
+renderHomeStats();
+</script>
+</body></html>
